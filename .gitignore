@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.env
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+docs/references/*.mp4
+docs/references/*.mov
+captures/

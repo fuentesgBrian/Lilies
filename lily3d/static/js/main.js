@@ -10,19 +10,36 @@ let flowerGroup = null;
 let loading = false;
 let lastFrameTime = performance.now();
 
+async function loadBouquetData() {
+  try {
+    const health = await fetch("/api/health");
+    if (health.ok) {
+      const params = new URLSearchParams(readRequestParams());
+      const response = await fetch(`/api/lily?${params.toString()}`);
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "No se pudo generar el ramo.");
+      }
+      return data;
+    }
+  } catch (error) {
+    if (error instanceof Error && error.message.startsWith("No se pudo")) throw error;
+  }
+
+  const species = document.getElementById("species").value;
+  const response = await fetch(`bouquets/${species}.json`);
+  if (!response.ok) {
+    throw new Error("No se pudo cargar el ramo.");
+  }
+  return response.json();
+}
+
 async function loadLily() {
   if (loading) return;
   loading = true;
   setFooterStatus("Generando el ramo…");
-  const params = new URLSearchParams(readRequestParams());
   try {
-    const health = await fetch("/api/health");
-    if (!health.ok) throw new Error("El servidor no responde.");
-    const response = await fetch(`/api/lily?${params.toString()}`);
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(data.error || "No se pudo generar el ramo.");
-    }
+    const data = await loadBouquetData();
     if (flowerGroup) {
       view.scene.remove(flowerGroup);
       disposeObject(flowerGroup);

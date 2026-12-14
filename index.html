@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Esmeralda</title>
+    <link rel="stylesheet" href="lily3d/static/css/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <section class="cover" id="cover" aria-labelledby="cover-title">
+      <div class="cover-card">
+        <p class="eyebrow">Un detalle para ti</p>
+        <h1 id="cover-title">Esmeralda</h1>
+        <p class="cover-message">
+          Te mando estos ramitos para levantarte el ánimo con la situación de tu sobrino.
+          Espero que las disfrutes. Fue un detalle pequeño, para que lo veas y me digas qué tal.
+        </p>
+        <button type="button" class="cover-open" id="cover-open">Ver los ramitos</button>
+      </div>
+    </section>
+
+    <div class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Ramo botánico</p>
+          <h1 id="species-title">Lirios</h1>
+        </div>
+        <div class="topbar-actions">
+          <p class="status" id="footer-status">Preparando el ramo…</p>
+          <button type="button" class="note-btn" id="note-open">Ver la nota</button>
+        </div>
+      </header>
+
+      <main class="viewport-wrap">
+        <canvas id="viewport"></canvas>
+        <div class="viewport-hint">Arrastra para orbitar · rueda para acercar</div>
+      </main>
+
+      <nav class="species-bar" aria-label="Tipos de flor">
+        <button type="button" class="species-btn is-active" data-species="lily">
+          <span class="swatch swatch-lily"></span>
+          Lirios
+        </button>
+        <button type="button" class="species-btn" data-species="rose">
+          <span class="swatch swatch-rose"></span>
+          Rosas
+        </button>
+        <button type="button" class="species-btn" data-species="lavender">
+          <span class="swatch swatch-lavender"></span>
+          Lavanda
+        </button>
+        <button type="button" class="species-btn" data-species="tulip">
+          <span class="swatch swatch-tulip"></span>
+          Tulipanes
+        </button>
+        <button type="button" class="species-btn" data-species="mixed">
+          <span class="swatch swatch-mixed"></span>
+          Surtido
+        </button>
+      </nav>
+    </div>
+    <input type="hidden" id="species" value="lily" />
+    <script type="module" src="lily3d/static/js/main.js"></script>
+  </body>
+</html>

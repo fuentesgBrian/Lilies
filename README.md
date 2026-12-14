@@ -83,6 +83,20 @@ python -m pytest -q
 - `lily3d/static/` y `lily3d/templates/`: visualizador Three.js
 - `tests/`: pruebas de geometría y API
 
+## Página estática
+
+GitHub Pages no ejecuta Flask. Para publicarla, genera los ramos y sube esos archivos:
+
+```powershell
+python export_static.py
+```
+
+En GitHub, abre **Settings → Pages**, elige la rama `main` y la carpeta raíz. La página queda en:
+
+```text
+https://fuentesgbrian.github.io/Lilies/
+```
+
 ## Licencia
 
 El código original se distribuye bajo MIT. Three.js conserva su propia licencia MIT;

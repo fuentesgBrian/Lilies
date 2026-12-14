@@ -14,6 +14,8 @@ html,
 body {
   margin: 0;
   height: 100%;
+  height: 100dvh;
+  overflow: hidden;
   background: var(--bg);
   color: var(--text);
   font-family: "Segoe UI", "IBM Plex Sans", sans-serif;
@@ -21,8 +23,10 @@ body {
 
 .app {
   height: 100vh;
+  height: 100svh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
+  padding-bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px));
 }
 
 .cover {
@@ -144,19 +148,28 @@ h1 {
 }
 
 .species-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
   display: flex;
-  justify-content: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  padding: 0.85rem 1rem 1.05rem;
-  background: linear-gradient(180deg, rgba(5, 5, 7, 0.15), #09090d 40%);
+  justify-content: flex-start;
+  gap: 0.45rem;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.7rem 0.8rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+  background: #09090d;
   border-top: 1px solid var(--line);
 }
 
 .species-btn {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 0.5rem;
+  min-height: 44px;
   border: 1px solid var(--line);
   background: rgba(22, 18, 24, 0.92);
   color: var(--text);
@@ -164,6 +177,7 @@ h1 {
   padding: 0.52rem 0.85rem;
   cursor: pointer;
   font-size: 0.95rem;
+  touch-action: manipulation;
 }
 
 .species-btn:hover,
@@ -187,13 +201,40 @@ h1 {
 .swatch-mixed { background: linear-gradient(135deg, #e24b78, #8b6ad6 55%, #f0a15a); }
 
 @media (max-width: 720px) {
+  .topbar {
+    padding: 0.7rem 0.9rem 0.45rem;
+  }
+
   .topbar,
   .topbar-actions {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .topbar-actions {
+    gap: 0.45rem;
+  }
+
+  h1 {
+    font-size: 1.25rem;
+  }
+
+  .app {
+    padding-bottom: calc(6.8rem + env(safe-area-inset-bottom, 0px));
   }
 
   .species-bar {
-    justify-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    gap: 0.4rem;
+  }
+
+  .species-btn {
+    justify-content: center;
+    width: 100%;
+    padding: 0.45rem 0.3rem;
+    font-size: 0.82rem;
   }
 }
